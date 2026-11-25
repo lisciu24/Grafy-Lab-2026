@@ -22,7 +22,7 @@ GENERATE_GRAPH = True
 GENERATE_WEIGHTS = True
 
 def main():
-    graph = adjacency_matrix.create_matrix(*generate_random_graph(10, edges_prob=0.2, digraph=True), digraph=True)
+    graph = adjacency_matrix.create_matrix(*generate_random_graph(12, edges_prob=0.7, digraph=True), digraph=True)
 
     if not GENERATE_GRAPH:
         graph = conversions.adjacency_list_to_adjacency_matrix(adjacency_list.from_file("zestawy/zestaw4/input_graph.txt"), digraph=True)
@@ -44,9 +44,12 @@ def main():
     util.print_matrix(graph)
     util.draw_graph(size, edges, digraph=True)
      
-    weights = generate_random_weights(graph, -2, 10, digraph=True)
+    weights = generate_random_weights(graph, -5, 50, digraph=True)
     if not GENERATE_GRAPH and not GENERATE_WEIGHTS:
         weights = adjacency_matrix.from_file("zestawy/zestaw4/input_weights.txt")
+    util.print_matrix(weights)
+    util.draw_graph(size, edges, weights, digraph=True)
+
 
     good, dbf, pbf = shortest_path.bellman_ford(graph, weights, 0)
     if good:

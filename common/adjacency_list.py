@@ -2,7 +2,7 @@ def create_list(vertices: int, edges: list[tuple[int, int]], *,
                 digraph: bool = False) -> dict[int, set[int]]:
     if vertices < 0:
         raise ValueError("Number of vertices cannot be a negative number.")
-    if len(edges) > vertices * (vertices - 1) / 2:
+    if (not digraph and len(edges) > vertices * (vertices - 1) / 2) or (digraph and len(edges) > vertices * (vertices - 1)):
         raise ValueError("Number of edges out of possible range.")
     for edge in edges:
         if edge[0] > vertices - 1:
