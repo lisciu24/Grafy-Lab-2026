@@ -1,5 +1,7 @@
 from random import randint, random, choice
 def page_rank_random(graph: dict[int, set[int]], N: int, d: float) -> dict[int, int]:
+    if d < 0.0 or d > 1.0:
+        raise ValueError("Should be between 0.0 and 1.0.")
     v = len(graph)
     selected_v = randint(0, v-1)
     rank = {}
@@ -20,7 +22,8 @@ def page_rank_vector(graph: list[list[int]], d: float = 0.85, tol: float = 1e-6)
     v = len(graph)
     if v == 0:
         return {}
-        
+    if d < 0.0 or d > 1.0:
+        raise ValueError("Should be between 0.0 and 1.0.")
     P = [[0.0] * v for _ in range(v)]
     for i in range(v):
         row_sum = sum(graph[i])
